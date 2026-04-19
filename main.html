@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>19. Currency Converter</title>
+  <style>
+    body { font-family: Arial; padding: 40px; text-align: center; background: #ecf0f1; }
+    .converter { max-width: 400px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    select, input { width: 100%; padding: 12px; margin: 10px 0; font-size: 18px; }
+    button { width: 100%; padding: 15px; background: #3498db; color: white; border: none; border-radius: 8px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="converter">
+    <h1>Valyuta Konvertori</h1>
+    <input type="number" id="amount" value="1" oninput="convert()">
+    <select id="from" onchange="convert()">
+      <option value="USD">USD - AQSh dollari</option>
+      <option value="UZS" selected>UZS - O‘zbek so‘mi</option>
+      <option value="EUR">EUR - Yevro</option>
+    </select>
+    <select id="to" onchange="convert()">
+      <option value="USD">USD - AQSh dollari</option>
+      <option value="UZS">UZS - O‘zbek so‘mi</option>
+      <option value="EUR" selected>EUR - Yevro</option>
+    </select>
+    <h2 id="result">1 UZS = ... USD</h2>
+  </div>
+
+  <script>
+    const rates = { USD: 1, UZS: 12600, EUR: 1.08 };
+
+    function convert() {
+      const amount = parseFloat(document.getElementById('amount').value) || 0;
+      const from = document.getElementById('from').value;
+      const to = document.getElementById('to').value;
+
+      const result = (amount / rates[from]) * rates[to];
+      document.getElementById('result').textContent = 
+        `${amount} ${from} = ${result.toFixed(2)} ${to}`;
+    }
+
+    convert();
+  </script>
+</body>
+</html>
